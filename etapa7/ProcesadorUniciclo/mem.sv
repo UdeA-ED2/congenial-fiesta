@@ -53,9 +53,9 @@ module mem #(parameter WIDTH=32, DEPTH=1<<10)(
     assign kb_in       = (a2 == 32'hFF20_0080);
     // Rango de 20 palabras (80 bytes) para las 4 lineas de la LCD
     assign lcd_in      = (a2 >= 32'hFF20_00C0) && (a2 <= 32'hFF20_010C);
-	assign lcd_busy_sel= (a2 == 32'hFF20_0110);
+	 assign lcd_busy_sel= (a2 == 32'hFF20_0110);
     assign lcd_idx     = 5'((a2 - 32'hFF20_00C0) >> 2);
-    assign memoryMappedDevice = led_in || switches_in || kb_in || lcd_in;
+    assign memoryMappedDevice = led_in || switches_in || kb_in || lcd_in || lcd_busy_sel;
 
     // Lectura unificada de memoria o periféricos
     always_comb begin

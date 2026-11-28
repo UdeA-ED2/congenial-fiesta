@@ -56,6 +56,10 @@ module lcd2004_driver #(
     // Registros sombra para detectar cambios en cualquiera de las 4 líneas
     logic [159:0]  latched_l1, latched_l2, latched_l3, latched_l4;
 
+    logic          pending_change;
+    assign pending_change = ({line1, line2, line3, line4} !=
+                             {latched_l1, latched_l2, latched_l3, latched_l4});
+
     logic          r_rs   = 1'b0;
     logic          r_e    = 1'b0;
     logic [7:0]    r_data = 8'h00;
@@ -63,7 +67,8 @@ module lcd2004_driver #(
     assign Rs   = r_rs;
     assign En   = r_e;
     assign data = r_data;
-    assign busy = (state != S_IDLE);
+
+    assign busy = (state != S_IDLE) || pending_change;
 
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin

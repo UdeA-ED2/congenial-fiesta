@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 
 module top_tb();
-    localparam int CLK_PERIOD = 20;   // periodo del reloj en ns
-    localparam int N_CYCLES   = 1000; // ciclos a dejar correr el CPU
+    localparam CLK_PERIOD = 0.02;   // periodo del reloj en ns
+    localparam int N_CYCLES   = 1_000_000; // ciclos a dejar correr el CPU
 
     logic clk = 0;
     logic nreset = 0;
@@ -14,7 +14,7 @@ module top_tb();
 
     // Instancia del procesador completo.
     top cpu (
-        .clk      (clk),
+        .max_clk      (clk),
         .nreset   (nreset),
         .switches (switches),
         .leds     (leds)

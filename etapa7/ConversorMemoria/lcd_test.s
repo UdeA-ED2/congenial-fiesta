@@ -1,30 +1,52 @@
 .global _start
 _start:
-    lui t0, 0xFF200            # t0 = 0xFF200000 (base I/O)
+    lui   t0, 0xFF200
 
-    # ---------- Linea 1: "HOLA" ----------
-    lui   t1, 0x484F5          # 0x484F5000
-    addi  t1, t1, -0x3BF       #   - 0x3BF = 0x484F4C41
-    sw    t1, 0xC0(t0)         # 0xFF2000C0 -> line1[159:128]
+    # --- Esperar a que el LCD termine de inicializar ---
+w0:
+    lw    t2, 0x110(t0)        # lcd_busy @ 0xFF200110
+    beq   t2, x0, ready        # si busy==0, listo
+    jal   x0, w0               # si no, repetir
+ready:
 
-    # ---------- Linea 2: "MUND" ----------
-    lui   t1, 0x4D555
-    addi  t1, t1, -0x1BC       # 0x4D554E44
-    sw    t1, 0xD4(t0)         # 0xFF2000D4 -> line2[159:128]
+    # ---------- Línea 1: "HOLA" ----------
+    li    t1, 0x484F4C41
+    sw    t1, 0xC0(t0)
+    1:
+      lw    t2, 0x110(t0)        # lcd_busy @ 0xFF200110
+      beq   t2, x0, ready        # si busy==0, listo
+      jal   x0, 1b               # si no, repetir
 
-    # ---------- Linea 3: "PRUE" ----------
-    lui   t1, 0x50525
-    addi  t1, t1, 0x545        # 0x50525545
-    sw    t1, 0xE8(t0)         # 0xFF2000E8 -> line3[159:128]
+    # ---------- Línea 2: "MUND" ----------
+    li    t1, 0x4D554E44
+    sw    t1, 0xD4(t0)
+    1:
+      lw    t2, 0x110(t0)        # lcd_busy @ 0xFF200110
+      beq   t2, x0, ready        # si busy==0, listo
+      jal   x0, 1b               # si no, repetir
 
-    # ---------- Linea 4: "FUNC" ----------
-    lui   t1, 0x46555
-    addi  t1, t1, -0x1BD       # 0x46554E43
-    sw    t1, 0xFC(t0)         # 0xFF2000FC -> line4[159:128]
 
-    # --- señal visual en LEDs: "llegue hasta aqui" ---
-    li  t2, 0x155              # patron 01 0101 0101 en 10 bits
-    sw  t2, 0x000(t0)          # enciende LEDs alternados
+    # ---------- Línea 3: "PRUE" ----------
+    li    t1, 0x50525545
+    sw    t1, 0xE8(t0)
+    1:
+      lw    t2, 0x110(t0)        # lcd_busy @ 0xFF200110
+      beq   t2, x0, ready        # si busy==0, listo
+      jal   x0, 1b               # si no, repetir
+
+
+    # ---------- Línea 4: "FUNC" ----------
+    li    t1, 0x46554E43
+    sw    t1, 0xFC(t0)
+    1:
+      lw    t2, 0x110(t0)        # lcd_busy @ 0xFF200110
+      beq   t2, x0, ready        # si busy==0, listo
+      jal   x0, 1b               # si no, repetir
+
+
+    # ---------- LEDs: patrón 01_0101_0101 ----------
+    li    t2, 0x155
+    sw    t2, 0x000(t0)
 
 done:
-    j done
+    jal   x0, done
