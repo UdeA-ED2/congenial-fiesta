@@ -2,13 +2,12 @@ module lcd2004_driver #(
     parameter int CLK_FREQ_HZ = 50_000_000
 )(
     input  logic         clk,
-    input  logic         rst_n,      // Reset activo en bajo (conectar a 1'b1 si no se usa)
+    input  logic         rst_n,
     // Entradas de texto: 20 caracteres ASCII (20 x 8 = 160 bits) por línea
     input  logic [159:0] line1,
     input  logic [159:0] line2,
     input  logic [159:0] line3,
     input  logic [159:0] line4,
-    // Estado opcional para tu proyecto futuro
     output logic         busy,
     // Interfaz física hacia la LCD 2004 (pin RW de la LCD debe ir a GND)
     output logic         Rs,

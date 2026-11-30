@@ -2,7 +2,7 @@
 
 module lcd2004_driver_tb;
 
-    // Reloj de 2 MHz (periodo = 500 ns) para simular rápido con divisiones exactas
+    // Reloj de 2 MHz (periodo = 500 ns)
     localparam int CLK_FREQ_HZ = 2_000_000;
     localparam real CLK_PERIOD = 500.0;
 

@@ -2,7 +2,7 @@ module lcd2004_driver #(
     parameter int CLK_FREQ_HZ = 50_000_000
 )(
     input  logic         clk,
-    input  logic         rst_n,      // Reset activo en bajo (conectar a 1'b1 si no se usa)
+    input  logic         rst_n,
     // Entradas de texto: 20 caracteres ASCII (20 x 8 = 160 bits) por línea
     input  logic [159:0] line1,
     input  logic [159:0] line2,
@@ -15,7 +15,7 @@ module lcd2004_driver #(
     output logic [7:0]   data
 );
     // Constantes de temporización escalables según el reloj
-    localparam int T_50MS     = (CLK_FREQ_HZ / 1000) * 100;      // 100 ms estabilización inicial
+    localparam int T_50MS     = (CLK_FREQ_HZ / 1000) * 100;     // 100 ms estabilización inicial
     localparam int T_5MS      = (CLK_FREQ_HZ / 1000) * 5;       // 5 ms tras primer 0x30
     localparam int T_2MS      = (CLK_FREQ_HZ / 1000) * 2;       // 2 ms para Clear Display
     localparam int T_200US    = (CLK_FREQ_HZ / 1_000_000) * 200;// 200 us entre comandos init
