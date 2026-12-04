@@ -1,4 +1,4 @@
-module mem #(parameter WIDTH=32, DEPTH=1<<12)(
+module mem #(parameter WIDTH=32, DEPTH=1<<13)(
     input  logic clk, reset, we2, 
     input  logic [WIDTH-1:0] a1, a2, wd, 
     output logic [WIDTH-1:0] rd1, rd2, 
